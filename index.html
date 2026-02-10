@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>FOR MY CHUCHAY</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600&family=Playfair+Display:wght@500&display=swap" rel="stylesheet">
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  height: 100vh;
+  font-family: 'Playfair Display', serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at top, rgba(255,255,255,0.25), transparent 60%),
+    linear-gradient(135deg, #ff8fb1, #ffb3c6, #ffd6e0);
+}
+
+
+.heart {
+  position: absolute;
+  bottom: -20px;
+  font-size: 18px;
+  opacity: 0.5;
+  animation: floatUp 8s linear infinite;
+}
+
+@keyframes floatUp {
+  from { transform: translateY(0) scale(1); }
+  to { transform: translateY(-120vh) scale(1.4); opacity: 0; }
+}
+
+.hidden { display: none; }
+
+/* Envelope */
+.envelope {
+  width: 220px;
+  height: 140px;
+  background: #fff;
+  border-radius: 12px;
+  position: relative;
+  cursor: pointer;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+  transition: transform 0.3s ease;
+}
+
+.envelope:hover {
+  transform: translateY(-4px);
+}
+
+.envelope::before {
+  content: "";
+  position: absolute;
+  width: 0;
+  height: 0;
+  border-left: 110px solid transparent;
+  border-right: 110px solid transparent;
+  border-top: 70px solid #ff6f91;
+}
+
+.envelope-text {
+  position: absolute;
+  bottom: 12px;
+  width: 100%;
+  text-align: center;
+  color: #ff6f91;
+  font-weight: 600;
+}
+
+/* Letter */
+.paper {
+  background: #fff;
+  padding: 30px;
+  width: 92%;
+  max-width: 380px;
+  border-radius: 16px;
+  box-shadow: 0 25px 50px rgba(0,0,0,0.25);
+  animation: fadeUp 0.6s ease;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.letter-text {
+  font-family: 'Dancing Script', cursive;
+  font-size: 22px;
+  color: #333;
+  white-space: pre-line;
+  margin-bottom: 25px;
+}
+
+.next-btn {
+  border: none;
+  background: #ff6f91;
+  color: #fff;
+  padding: 10px 26px;
+  border-radius: 25px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+/* Question */
+.question {
+  text-align: center;
+  color: #fff;
+}
+
+.question h1 {
+  font-size: 26px;
+  margin-bottom: 25px;
+}
+
+.buttons {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+}
+
+.yes, .no {
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.yes {
+  background: #ff4d6d;
+  color: white;
+  font-size: 18px;
+  padding: 14px 30px;
+}
+
+.no {
+  background: white;
+  color: #444;
+  font-size: 18px;
+  padding: 14px 30px;
+}
+
+/* Final (GIF only) */
+.final {
+  text-align: center;
+  color: white;
+  animation: fadeUp 0.6s ease;
+}
+
+.final h2 {
+  font-size: 28px;
+  margin-bottom: 10px;
+}
+
+.final p {
+  font-size: 18px;
+  margin-bottom: 15px;
+}
+
+.final img {
+  width: 220px;
+  border-radius: 16px;
+  box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+}
+</style>
+</head>
+
+<body>
+
+<!-- ENVELOPE -->
+<div class="envelope" id="envelope" onclick="openLetter()">
+  <div class="envelope-text">FOR MY CHUCHAY</div>
+</div>
+
+<!-- LETTER -->
+<div class="paper hidden" id="letter">
+  <div class="letter-text">
+To my dearest Errah Jane,
+
+Thank you for making me laugh even at the simplest things. You don’t know how much that means to me. Being around you makes my day better, and I really appreciate you for who you are.
+
+I’m really glad po that you’re in my life, and I always enjoy the moments we share.
+
+I hope you’ll let me be your Valentine’s date.
+(kahit inunahan mo na me mag ask muehehe)
+
+— tephy
+  </div>
+  <button class="next-btn" onclick="showQuestion()">Next</button>
+</div>
+
+<!-- QUESTION -->
+<div class="question hidden" id="question">
+  <img id="questionGif" src="yapapa-cat.gif" alt="cute gif">
+
+
+  <h1>Will you be my Valentine’s date? 💘</h1>
+  <div class="buttons">
+    <button class="yes" id="yesBtn" onclick="yesClick()">Yes </button>
+    <button class="no" id="noBtn" onclick="noClick()">No </button>
+  </div>
+</div>
+
+<!-- FINAL -->
+<div class="final hidden" id="final">
+  <h2>MUEHEHE YAYYYYY!!!! </h2>
+  <p>See you on our date!!! </p>
+  <img src="your-gif.gif" alt="cute gif">
+</div>
+
+<script>
+const gifs = [
+  "yapapa-cat.gif",
+  "banana-crying-cat.gif",
+  "medyo-oa.gif",
+  "cry-crying.gif",
+  "angry-cat.gif",
+  "muhehehe.gif"
+];
+
+let gifIndex = 0;
+
+let noSize = 18;
+let yesSize = 18;
+
+
+function openLetter() {
+  envelope.classList.add("hidden");
+  letter.classList.remove("hidden");
+}
+
+function showQuestion() {
+  letter.classList.add("hidden");
+  question.classList.remove("hidden");
+}
+
+function noClick() {
+  noSize -= 3;
+  yesSize += 5;
+
+  noBtn.style.fontSize = noSize + "px";
+  noBtn.style.padding = (noSize / 1.5) + "px " + noSize + "px";
+
+  yesBtn.style.fontSize = yesSize + "px";
+  yesBtn.style.padding = (yesSize / 1.5) + "px " + yesSize + "px";
+
+  // change gif every NO click
+  gifIndex++;
+  if (gifIndex >= gifs.length) gifIndex = gifs.length - 1;
+  document.getElementById("questionGif").src = gifs[gifIndex];
+
+  if (noSize <= 5) {
+    noBtn.style.display = "none";
+  }
+}
+
+
+function yesClick() {
+  question.classList.add("hidden");
+  final.classList.remove("hidden");
+}
+
+/* soft floating hearts */
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "💗";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDuration = (6 + Math.random() * 4) + "s";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 10000);
+}
+setInterval(createHeart, 700);
+</script>
+
+</body>
+</html>
